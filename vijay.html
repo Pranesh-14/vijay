@@ -1,58 +1,64 @@
-/* Card hover lift */
-.lift:hover { transform: translateY(-4px); }
+  <nav class="hidden lg:flex items-center gap-7">
+    <a href="#services" class="text-white/80 hover:text-white transition">Services</a>
+    <a href="#about" class="text-white/80 hover:text-white transition">About</a>
+    <a href="#work" class="text-white/80 hover:text-white transition">Work</a>
+    <a href="#pricing" class="text-white/80 hover:text-white transition">Pricing</a>
+    <a href="#contact" class="text-white/80 hover:text-white transition">Contact</a>
+  </nav>
 
-/* Gradient border utility */
-.gradient-border {
-  position: relative;
-  border-radius: 16px;
-}
-.gradient-border:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(110,231,183,0.5), rgba(147,197,253,0.5));
-  -webkit-mask: 
-    linear-gradient(#000 0 0) content-box, 
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-          mask-composite: exclude;
-}
+  <div class="flex items-center gap-3">
+    <button id="openQuote" class="rounded-xl bg-brand text-ink font-semibold px-4 py-2.5 hover:bg-brandDark focus:outline-none focus-visible:shadow-glow transition">
+      Get a Quote
+    </button>
+    <button id="mobileMenuBtn" class="lg:hidden rounded-xl border border-white/15 bg-white/5 p-2 text-white hover:bg-white/10">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</div>
 
-/* Prevent tap highlight on mobile */
-* { -webkit-tap-highlight-color: transparent; }
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="lg:hidden hidden">
+  <div class="mx-auto max-w-7xl px-6 pb-4">
+    <div class="rounded-2xl bg-white/5 border border-white/10 p-4 grid gap-2">
+      <a href="#services" class="rounded-lg px-3 py-2 hover:bg-white/10">Services</a>
+      <a href="#about" class="rounded-lg px-3 py-2 hover:bg-white/10">About</a>
+      <a href="#work" class="rounded-lg px-3 py-2 hover:bg-white/10">Work</a>
+      <a href="#pricing" class="rounded-lg px-3 py-2 hover:bg-white/10">Pricing</a>
+      <a href="#contact" class="rounded-lg px-3 py-2 hover:bg-white/10">Contact</a>
+    </div>
+  </div>
+</div>
 <div class="relative z-10 mx-auto max-w-7xl px-6 pt-10 pb-20 lg:pt-16">
   <div class="grid lg:grid-cols-2 gap-10 items-center">
     <div>
       <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-white/80 text-sm">
-        <span class="h-2 w-2 rounded-full bg-accent"></span>
-        From idea to live site
+        <span class="h-2 w-2 rounded-full bg-brand"></span>
+        Trusted by teams of all sizes
       </span>
       <h1 class="mt-5 text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight">
-        Build a stunning website that grows with your business
+        We build delightful digital products that grow your business
       </h1>
       <p class="mt-5 text-white/70 text-lg leading-relaxed">
-        We design and develop fast, accessible, SEO-friendly websites that convert visitors into customers.
+        Strategy, design, and development—done with care and speed. Launch confidently with a partner who sweats the details.
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-4">
-        <button id="startProject" class="rounded-xl bg-accent text-night font-semibold px-5 py-3 hover:bg-accentDark focus:outline-none focus-visible:shadow-glow transition-colors">
+        <button id="startProject" class="rounded-xl bg-brand text-ink font-semibold px-5 py-3 hover:bg-brandDark focus:outline-none focus-visible:shadow-glow transition">
           Start Your Project
         </button>
-        <a href="#work" class="rounded-xl border border-white/15 bg-white/5 text-white/90 font-semibold px-5 py-3 hover:bg-white/10 focus:outline-none transition-colors">
+        <a href="#work" class="rounded-xl border border-white/15 bg-white/5 text-white/90 font-semibold px-5 py-3 hover:bg-white/10 transition">
           See Our Work
         </a>
       </div>
 
-      <div class="mt-8 flex items-center gap-6 text-white/60 text-sm">
+      <div class="mt-8 flex flex-wrap items-center gap-6 text-white/60 text-sm">
         <div class="flex items-center gap-2">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 7L9 18l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          2–4 week delivery
+          Fast delivery
         </div>
         <div class="flex items-center gap-2">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 8v8m4-4H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Scale-ready builds
+          Built to scale
         </div>
         <div class="flex items-center gap-2">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -61,20 +67,18 @@
       </div>
     </div>
 
-    <!-- Hero visual -->
     <div class="relative">
-      <div class="gradient-border">
-        <div class="relative rounded-2xl bg-twilight/80 backdrop-blur-sm p-6">
+      <div class="g-border">
+        <div class="relative rounded-2xl bg-panel/80 backdrop-blur-sm p-6">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="h-3 w-3 rounded-full bg-red-400/80"></span>
               <span class="h-3 w-3 rounded-full bg-yellow-300/80"></span>
               <span class="h-3 w-3 rounded-full bg-green-400/80"></span>
             </div>
-            <span class="text-white/60 text-sm">preview.html</span>
+            <span class="text-white/60 text-sm">product-preview</span>
           </div>
           <div class="mt-4 rounded-xl overflow-hidden border border-white/10">
-            <!-- Simulated site preview -->
             <div class="p-6 bg-gradient-to-br from-[#0f172a] to-[#0b1220]">
               <div class="h-6 w-40 rounded bg-white/10 mb-4"></div>
               <div class="h-8 w-3/4 rounded bg-white/10 mb-3"></div>
@@ -88,7 +92,7 @@
           </div>
           <div class="mt-4 flex items-center justify-between text-white/60 text-xs">
             <div class="flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-accent"></span>
+              <span class="h-2 w-2 rounded-full bg-brand"></span>
               Live preview
             </div>
             <span>Performance A+</span>
@@ -96,220 +100,198 @@
         </div>
       </div>
     </div>
+
   </div>
 </div>
   <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-    <!-- Card -->
-    <div class="lift transition-transform gradient-border">
+    <div class="lift g-border">
       <div class="relative rounded-2xl bg-white/5 p-6 h-full">
-        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent mb-4">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand/15 text-brand mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </div>
-        <h3 class="text-xl font-bold">Custom Websites</h3>
-        <p class="mt-2 text-white/70">Tailored sites built for speed, accessibility, and conversion.</p>
+        <h3 class="text-xl font-bold">Web Design</h3>
+        <p class="mt-2 text-white/70">Clean, modern, and accessible interfaces that convert.</p>
         <ul class="mt-4 space-y-2 text-white/70 text-sm">
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Marketing pages</li>
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Blogs & resources</li>
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Portfolios</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-brand"></span>UX research</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-brand"></span>Visual identity</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-brand"></span>Prototyping</li>
         </ul>
       </div>
     </div>
 
-    <div class="lift transition-transform gradient-border">
+    <div class="lift g-border">
       <div class="relative rounded-2xl bg-white/5 p-6 h-full">
-        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent mb-4">
+        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand/15 text-brand mb-4">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.6L12 16l-4.9 2.3.9-5.6-4-3.9 5.5-.8L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         </div>
-        <h3 class="text-xl font-bold">Brand & UI Design</h3>
-        <p class="mt-2 text-white/70">Striking visuals and clear design systems that scale.</p>
+        <h3 class="text-xl font-bold">Development</h3>
+        <p class="mt-2 text-white/70">Fast, scalable builds with best practices baked in.</p>
         <ul class="mt-4 space-y-2 text-white/70 text-sm">
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Logos & palettes</li>
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Component libraries</li>
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Design audits</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-brand"></span>Responsive</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-brand"></span>SEO friendly</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-brand"></span>Accessible</li>
         </ul>
       </div>
     </div>
 
-    <div class="lift transition-transform gradient-border">
+    <div class="lift g-border">
       <div class="relative rounded-2xl bg-white/5 p-6 h-full">
-        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent mb-4">
+        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand/15 text-brand mb-4">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </div>
-        <h3 class="text-xl font-bold">CMS & Blog</h3>
-        <p class="mt-2 text-white/70">Easy editing with structured content and SEO baked in.</p>
+        <h3 class="text-xl font-bold">Content & CMS</h3>
+        <p class="mt-2 text-white/70">Easy editing, structured content, and training.</p>
         <ul class="mt-4 space-y-2 text-white/70 text-sm">
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Guided templates</li>
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>SEO fields</li>
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Authoring workflow</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="lift transition-transform gradient-border">
-      <div class="relative rounded-2xl bg-white/5 p-6 h-full">
-        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent mb-4">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </div>
-        <h3 class="text-xl font-bold">Landing Pages</h3>
-        <p class="mt-2 text-white/70">High-converting pages with analytics and A/B testing.</p>
-        <ul class="mt-4 space-y-2 text-white/70 text-sm">
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Lead capture</li>
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Heatmaps</li>
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Optimization</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="lift transition-transform gradient-border">
-      <div class="relative rounded-2xl bg-white/5 p-6 h-full">
-        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent mb-4">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 20l9-16H3l9 16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-        </div>
-        <h3 class="text-xl font-bold">Performance & SEO</h3>
-        <p class="mt-2 text-white/70">Lightning-fast experiences that rank and retain.</p>
-        <ul class="mt-4 space-y-2 text-white/70 text-sm">
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Core Web Vitals</li>
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>On-page SEO</li>
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Site audits</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="lift transition-transform gradient-border">
-      <div class="relative rounded-2xl bg-white/5 p-6 h-full">
-        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent mb-4">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 5h14v14H5z" stroke="currentColor" stroke-width="2"/><path d="M9 9h6v6H9z" stroke="currentColor" stroke-width="2"/></svg>
-        </div>
-        <h3 class="text-xl font-bold">Ongoing Support</h3>
-        <p class="mt-2 text-white/70">Fresh updates, new pages, and priority help.</p>
-        <ul class="mt-4 space-y-2 text-white/70 text-sm">
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Monthly retainer</li>
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Feature sprints</li>
-          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Training</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-brand"></span>Templates</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-brand"></span>Guides</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-brand"></span>Workflows</li>
         </ul>
       </div>
     </div>
   </div>
 </div>
   <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-    <!-- Project card -->
     <article class="group relative overflow-hidden rounded-2xl bg-white/5 border border-white/10">
-      <div class="aspect-[16/10] bg-gradient-to-br from-sky/20 to-accent/20"></div>
+      <div class="aspect-[16/10] bg-gradient-to-br from-sky/20 to-brand/20"></div>
       <div class="p-5">
-        <h3 class="font-bold group-hover:text-accent transition-colors">SaaS Landing</h3>
-        <p class="text-white/70 text-sm mt-1">Product site with pricing and blog.</p>
-        <div class="mt-4 flex items-center gap-3 text-white/60 text-xs">
-          <span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 bg-accent rounded-full"></span>Next-gen UI</span>
-          <span>SEO Boost</span>
-        </div>
+        <h3 class="font-bold group-hover:text-brand transition-colors">SaaS Platform</h3>
+        <p class="text-white/70 text-sm mt-1">Marketing site with pricing and docs.</p>
       </div>
     </article>
-
     <article class="group relative overflow-hidden rounded-2xl bg-white/5 border border-white/10">
-      <div class="aspect-[16/10] bg-gradient-to-br from-accent/20 to-sky/20"></div>
+      <div class="aspect-[16/10] bg-gradient-to-br from-brand/20 to-sky/20"></div>
       <div class="p-5">
-        <h3 class="font-bold group-hover:text-accent transition-colors">Creative Portfolio</h3>
+        <h3 class="font-bold group-hover:text-brand transition-colors">Creative Portfolio</h3>
         <p class="text-white/70 text-sm mt-1">Bold visuals and case studies.</p>
-        <div class="mt-4 flex items-center gap-3 text-white/60 text-xs">
-          <span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 bg-accent rounded-full"></span>Motion</span>
-          <span>Accessible</span>
-        </div>
       </div>
     </article>
-
     <article class="group relative overflow-hidden rounded-2xl bg-white/5 border border-white/10">
-      <div class="aspect-[16/10] bg-gradient-to-br from-sky/20 to-accent/20"></div>
+      <div class="aspect-[16/10] bg-gradient-to-br from-sky/20 to-brand/20"></div>
       <div class="p-5">
-        <h3 class="font-bold group-hover:text-accent transition-colors">Content Hub</h3>
-        <p class="text-white/70 text-sm mt-1">CMS-driven guides and resources.</p>
-        <div class="mt-4 flex items-center gap-3 text-white/60 text-xs">
-          <span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 bg-accent rounded-full"></span>Scalable</span>
-          <span>Fast</span>
-        </div>
+        <h3 class="font-bold group-hover:text-brand transition-colors">Content Hub</h3>
+        <p class="text-white/70 text-sm mt-1">Guides and resources with CMS.</p>
       </div>
     </article>
   </div>
 </div>
-  <div class="mt-10 grid md:grid-cols-4 gap-6">
-    <div class="rounded-2xl bg-white/5 p-6 border border-white/10">
-      <div class="text-accent font-bold">01</div>
-      <h3 class="mt-2 font-semibold">Discover</h3>
-      <p class="mt-2 text-white/70 text-sm">Goals, audience, and success criteria.</p>
+  <div class="mt-10 grid lg:grid-cols-3 gap-6">
+    <div class="rounded-2xl bg-white/5 p-6 border border-white/10 lift">
+      <h3 class="text-xl font-bold">Starter</h3>
+      <div class="mt-2 text-3xl font-extrabold">$2,400</div>
+      <ul class="mt-4 space-y-2 text-white/70 text-sm">
+        <li>Up to 4 pages</li>
+        <li>Basic SEO</li>
+        <li>Responsive</li>
+      </ul>
+      <button class="mt-6 w-full rounded-xl bg-white/10 hover:bg-white/15 px-4 py-2.5 font-semibold">Choose</button>
     </div>
-    <div class="rounded-2xl bg-white/5 p-6 border border-white/10">
-      <div class="text-accent font-bold">02</div>
-      <h3 class="mt-2 font-semibold">Design</h3>
-      <p class="mt-2 text-white/70 text-sm">Visual direction and page layouts.</p>
+
+    <div class="rounded-2xl bg-white/5 p-6 border border-white/10 lift ring-2 ring-brand/30">
+      <h3 class="text-xl font-bold">Growth</h3>
+      <div class="mt-2 text-3xl font-extrabold">$4,900</div>
+      <ul class="mt-4 space-y-2 text-white/70 text-sm">
+        <li>Up to 8 pages</li>
+        <li>Advanced SEO</li>
+        <li>CMS setup</li>
+      </ul>
+      <button class="mt-6 w-full rounded-xl bg-brand text-ink hover:bg-brandDark px-4 py-2.5 font-semibold">Choose</button>
     </div>
-    <div class="rounded-2xl bg-white/5 p-6 border border-white/10">
-      <div class="text-accent font-bold">03</div>
-      <h3 class="mt-2 font-semibold">Build</h3>
-      <p class="mt-2 text-white/70 text-sm">Responsive and accessible front-end.</p>
-    </div>
-    <div class="rounded-2xl bg-white/5 p-6 border border-white/10">
-      <div class="text-accent font-bold">04</div>
-      <h3 class="mt-2 font-semibold">Launch</h3>
-      <p class="mt-2 text-white/70 text-sm">Deploy, test, and handover training.</p>
+
+    <div class="rounded-2xl bg-white/5 p-6 border border-white/10 lift">
+      <h3 class="text-xl font-bold">Scale</h3>
+      <div class="mt-2 text-3xl font-extrabold">$8,900</div>
+      <ul class="mt-4 space-y-2 text-white/70 text-sm">
+        <li>Up to 14 pages</li>
+        <li>Performance tuning</li>
+        <li>Training & handover</li>
+      </ul>
+      <button class="mt-6 w-full rounded-xl bg-white/10 hover:bg-white/15 px-4 py-2.5 font-semibold">Choose</button>
     </div>
   </div>
-</div>
-      <div class="mt-6 rounded-2xl bg-white/5 p-6 border border-white/10">
-        <div class="space-y-5">
-          <div>
-            <label class="block text-white/80 font-medium">Pages</label>
-            <input id="pages" type="range" min="1" max="12" value="4" class="w-full accent-emerald-400">
-            <div class="text-white/60 text-sm mt-1"><span id="pagesLabel">4</span> pages</div>
-          </div>
 
-          <div>
-            <label class="block text-white/80 font-medium">Complexity</label>
-            <div class="mt-2 grid grid-cols-3 gap-2">
-              <button data-complexity="standard" class="compBtn rounded-lg bg-white/10 hover:bg-white/15 px-3 py-2 font-semibold">Standard</button>
-              <button data-complexity="advanced" class="compBtn rounded-lg bg-white/5 hover:bg-white/10 px-3 py-2 font-semibold">Advanced</button>
-              <button data-complexity="premium" class="compBtn rounded-lg bg-white/5 hover:bg-white/10 px-3 py-2 font-semibold">Premium</button>
-            </div>
-          </div>
+  <!-- Quick Estimator -->
+  <div class="mt-10 grid lg:grid-cols-2 gap-10 items-start">
+    <div class="rounded-2xl bg-white/5 p-6 border border-white/10">
+      <h3 class="text-xl font-bold">Quick estimate</h3>
+      <div class="mt-6 space-y-5">
+        <div>
+          <label class="block text-white/80 font-medium">Pages</label>
+          <input id="pages" type="range" min="1" max="12" value="5" class="w-full accent-emerald-400">
+          <div class="text-white/60 text-sm mt-1"><span id="pagesLabel">5</span> pages</div>
+        </div>
 
-          <div class="flex items-center justify-between">
-            <label class="text-white/80 font-medium">CMS Needed</label>
-            <label class="inline-flex items-center cursor-pointer">
-              <input id="cms" type="checkbox" class="peer sr-only">
-              <span class="w-12 h-7 bg-white/10 rounded-full relative after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-all peer-checked:bg-accent peer-checked:after:left-6"></span>
-            </label>
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label class="text-white/80 font-medium">Ongoing Support</label>
-            <label class="inline-flex items-center cursor-pointer">
-              <input id="support" type="checkbox" class="peer sr-only">
-              <span class="w-12 h-7 bg-white/10 rounded-full relative after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-all peer-checked:bg-accent peer-checked:after:left-6"></span>
-            </label>
+        <div>
+          <label class="block text-white/80 font-medium">Complexity</label>
+          <div class="mt-2 grid grid-cols-3 gap-2">
+            <button data-complexity="standard" class="compBtn rounded-lg bg-white/10 hover:bg-white/15 px-3 py-2 font-semibold">Standard</button>
+            <button data-complexity="advanced" class="compBtn rounded-lg bg-white/5 hover:bg-white/10 px-3 py-2 font-semibold">Advanced</button>
+            <button data-complexity="premium" class="compBtn rounded-lg bg-white/5 hover:bg-white/10 px-3 py-2 font-semibold">Premium</button>
           </div>
         </div>
 
-        <div class="mt-6 p-5 rounded-xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
-          <div class="text-white/60 text-sm">Estimated Project</div>
-          <div id="price" class="mt-1 text-3xl font-extrabold">$4,600</div>
-          <div id="timeline" class="text-white/60 text-sm mt-1">Estimated timeline: 3–5 weeks</div>
+        <div class="flex items-center justify-between">
+          <label class="text-white/80 font-medium">CMS Needed</label>
+          <label class="inline-flex items-center cursor-pointer">
+            <input id="cms" type="checkbox" class="peer sr-only">
+            <span class="w-12 h-7 bg-white/10 rounded-full relative after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-all peer-checked:bg-brand peer-checked:after:left-6"></span>
+          </label>
         </div>
 
-        <button id="saveEstimate" class="mt-4 w-full rounded-xl bg-accent text-night font-semibold px-4 py-3 hover:bg-accentDark transition-colors">
-          Save this estimate
-        </button>
-        <p id="saveNote" class="text-white/60 text-sm mt-2 hidden">Saved below. You can copy it anytime.</p>
+        <div class="flex items-center justify-between">
+          <label class="text-white/80 font-medium">Ongoing Support</label>
+          <label class="inline-flex items-center cursor-pointer">
+            <input id="support" type="checkbox" class="peer sr-only">
+            <span class="w-12 h-7 bg-white/10 rounded-full relative after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-all peer-checked:bg-brand peer-checked:after:left-6"></span>
+          </label>
+        </div>
       </div>
+
+      <div class="mt-6 p-5 rounded-xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+        <div class="text-white/60 text-sm">Estimated Project</div>
+        <div id="price" class="mt-1 text-3xl font-extrabold">$5,400</div>
+        <div id="timeline" class="text-white/60 text-sm mt-1">Estimated timeline: 3–6 weeks</div>
+      </div>
+
+      <button id="saveEstimate" class="mt-4 w-full rounded-xl bg-brand text-ink font-semibold px-4 py-3 hover:bg-brandDark transition">
+        Save this estimate
+      </button>
+      <p id="saveNote" class="text-white/60 text-sm mt-2 hidden">Saved below. You can copy it anytime.</p>
     </div>
 
     <div class="rounded-2xl bg-white/5 p-6 border border-white/10">
       <h3 class="text-xl font-bold">Your saved estimates</h3>
-      <p class="text-white/60 text-sm mt-1">These are stored in your browser only.</p>
-      <div id="savedList" class="mt-4 space-y-3">
-        <!-- Saved estimates appear here -->
-      </div>
+      <p class="text-white/60 text-sm mt-1">Saved locally in your browser.</p>
+      <div id="savedList" class="mt-4 space-y-3"></div>
       <div class="mt-4 flex gap-3">
         <button id="copyAll" class="rounded-lg border border-white/15 bg-white/5 px-3 py-2 font-semibold hover:bg-white/10">Copy all</button>
         <button id="clearAll" class="rounded-lg border border-white/15 bg-white/5 px-3 py-2 font-semibold hover:bg-white/10">Clear</button>
       </div>
+    </div>
+  </div>
+</div>
+      <div class="g-border">
+        <div class="rounded-2xl bg-white/5 p-6 border border-white/10">
+          <h4 class="font-semibold">Project brief (Demo)</h4>
+          <p class="text-white/60 text-sm">This is a demo form and doesn’t send data.</p>
+          <div class="mt-4 grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-white/80 text-sm">Name</label>
+              <input type="text" placeholder="Your name" class="mt-1 w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white placeholder-white/40 focus:outline-none">
+            </div>
+            <div>
+              <label class="text-white/80 text-sm">Email</label>
+              <input type="email" placeholder="you@example.com" class="mt-1 w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white placeholder-white/40 focus:outline-none">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-white/80 text-sm">Project</label>
+              <input type="text" placeholder="What do you need?" class="mt-1 w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white placeholder-white/40 focus:outline-none">
+            </div>
+          </div>
+          <button id="sendContact" class="mt-5 rounded-lg bg-brand text-ink font-semibold px-4 py-2 hover:bg-brandDark transition">Send</button>
+          <p id="contactNote" class="text-white/70 text-sm mt-3 hidden">This is a demo only. No message was sent.</p>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
@@ -330,7 +312,7 @@
 
     <div class="mt-5 flex items-center justify-between">
       <div class="text-white/60 text-sm">We’ll get back within 24–48 hours.</div>
-      <button id="sendQuote" class="rounded-lg bg-accent text-night font-semibold px-4 py-2 hover:bg-accentDark transition-colors">Send</button>
+      <button id="sendQuote" class="rounded-lg bg-brand text-ink font-semibold px-4 py-2 hover:bg-brandDark transition">Send</button>
     </div>
     <p id="quoteNote" class="text-white/70 text-sm mt-3 hidden">This is a demo only. No message was sent.</p>
   </div>
