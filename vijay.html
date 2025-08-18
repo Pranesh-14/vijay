@@ -1,468 +1,337 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="dark light" />
-  <meta name="description" content="NVIDIA-inspired dark, high-contrast, performance tech website template with hero video, responsive nav, product grid, and scroll animations." />
-  <title>Venmora — Performance Tech</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0a0a0a;
-      --bg-elev: #111213;
-      --card: #141516;
-      --text: #e9f0e6;
-      --muted: #b8c2b4;
-      --brand: #76b900; /* NVIDIA-like green */
-      --brand-2: #9ad63d;
-      --border: #232526;
-      --glow: 0 0 32px rgba(118,185,0,.25);
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(0,0,0,.45);
-    }
+/* Card hover lift */
+.lift:hover { transform: translateY(-4px); }
 
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
+/* Gradient border utility */
+.gradient-border {
+  position: relative;
+  border-radius: 16px;
+}
+.gradient-border:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(110,231,183,0.5), rgba(147,197,253,0.5));
+  -webkit-mask: 
+    linear-gradient(#000 0 0) content-box, 
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
 
-    body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      color: var(--text);
-      background: radial-gradient(1200px 600px at 80% -10%, rgba(118,185,0,.06), transparent 60%),
-                  linear-gradient(180deg, #0a0a0a 0%, #0a0a0a 60%, #0c0e0c 100%);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
+/* Prevent tap highlight on mobile */
+* { -webkit-tap-highlight-color: transparent; }
+<div class="relative z-10 mx-auto max-w-7xl px-6 pt-10 pb-20 lg:pt-16">
+  <div class="grid lg:grid-cols-2 gap-10 items-center">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-white/80 text-sm">
+        <span class="h-2 w-2 rounded-full bg-accent"></span>
+        From idea to live site
+      </span>
+      <h1 class="mt-5 text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight">
+        Build a stunning website that grows with your business
+      </h1>
+      <p class="mt-5 text-white/70 text-lg leading-relaxed">
+        We design and develop fast, accessible, SEO-friendly websites that convert visitors into customers.
+      </p>
 
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-    button { font: inherit; }
-
-    /* ===== Header / Nav ===== */
-    .header {
-      position: sticky; top: 0; z-index: 1000;
-      backdrop-filter: saturate(140%) blur(10px);
-      background: rgba(8,9,8,.65);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      max-width: 1200px; margin: 0 auto; padding: 14px 20px;
-      display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center;
-    }
-    .logo {
-      display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px;
-      color: var(--brand);
-      text-shadow: var(--glow);
-    }
-    .logo svg { width: 28px; height: 28px; filter: drop-shadow(0 0 10px rgba(118,185,0,.28)); }
-
-    .nav-links { display: flex; gap: 18px; justify-self: center; }
-    .nav-links a { padding: 8px 10px; border-radius: 8px; color: var(--muted); }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); background: rgba(255,255,255,.04); outline: none; }
-
-    .nav-cta { display: flex; gap: 10px; }
-    .btn {
-      --padx: 16px; --pady: 10px;
-      padding: var(--pady) var(--padx);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, #121512, #0d0f0d);
-      color: var(--text);
-      box-shadow: var(--shadow);
-      transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
-      cursor: pointer;
-    }
-    .btn:hover { transform: translateY(-1px); border-color: #2a2d2b; }
-    .btn.brand { background: linear-gradient(180deg, var(--brand), var(--brand-2)); color: #0a0a0a; border: none; }
-    .btn.brand:hover { filter: brightness(.95); }
-
-    /* Mobile menu */
-    .burger { display: none; background: transparent; border: 0; padding: 8px; }
-    .burger span { display: block; width: 24px; height: 2px; background: var(--text); margin: 5px 0; transition: .2s; }
-
-    /* ===== Hero ===== */
-    .hero {
-      position: relative; min-height: clamp(70vh, 95vh, 100vh); display: grid; place-items: center; text-align: center; overflow: clip;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero video, .hero .hero-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(110%) contrast(105%);
-    }
-    .hero .scrim { position: absolute; inset: 0; background: radial-gradient(1200px 600px at 50% 10%, rgba(0,0,0,.2), rgba(0,0,0,.7) 60%), linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.85)); }
-
-    .hero-content { position: relative; padding: 120px 20px 80px; max-width: 1000px; }
-    .eyebrow { display: inline-flex; gap: 8px; align-items: center; padding: 6px 10px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: rgba(12,14,12,.6); backdrop-filter: blur(6px); color: var(--muted); font-size: .9rem; }
-    .eyebrow svg { width: 14px; height: 14px; }
-
-    .hero h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.05; margin: 18px 0 12px; font-weight: 800; letter-spacing: .2px; }
-    .hero p { color: var(--muted); font-size: clamp(1rem, 2.7vw, 1.2rem); max-width: 780px; margin: 0 auto 26px; }
-
-    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-
-    /* ===== Utility sections ===== */
-    .section { padding: 80px 20px; }
-    .container { max-width: 1200px; margin: 0 auto; }
-
-    /* ===== Product grid ===== */
-    .grid {
-      display: grid; gap: 22px; grid-template-columns: repeat(12, 1fr);
-    }
-    .card { grid-column: span 4; background: linear-gradient(180deg, #121312, #0f100f); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; position: relative; isolation: isolate; box-shadow: var(--shadow);
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
-    .card:hover { transform: translateY(-6px); border-color: #2a2f28; box-shadow: 0 16px 40px rgba(0,0,0,.55); }
-    .card-media { aspect-ratio: 16/9; background: #0f1408; position: relative; }
-    .card-media::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 80px rgba(118,185,0,.12); pointer-events: none; }
-    .card-body { padding: 18px; display: grid; gap: 6px; }
-    .badge { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; color: #0a0a0a; background: linear-gradient(180deg, var(--brand), var(--brand-2)); padding: 6px 10px; border-radius: 999px; font-weight: 700; }
-    .card h3 { margin: 8px 0 4px; font-size: 1.15rem; }
-    .card p { color: var(--muted); font-size: .95rem; }
-    .card .actions { display: flex; gap: 10px; margin-top: 10px; }
-
-    /* ===== Feature strip ===== */
-    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .feature { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: grid; gap: 6px; }
-    .feature strong { color: var(--brand); letter-spacing: .2px; }
-
-    /* ===== Showcase row ===== */
-    .showcase { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: stretch; }
-    .panel { background: linear-gradient(180deg, #121312, #0e100e); border: 1px solid var(--border); border-radius: var(--radius); overflow: clip; box-shadow: var(--shadow); position: relative; }
-    .panel .panel-body { padding: 22px; display: grid; gap: 10px; }
-    .panel .panel-media { min-height: 280px; background: radial-gradient(600px 240px at 70% 20%, rgba(118,185,0,.25), rgba(0,0,0,.1)), #0e120c; }
-
-    /* ===== Partners marquee ===== */
-    .marquee-wrap { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: #0b0c0b; }
-    .marquee { display: flex; gap: 60px; padding: 18px 0; animation: scroll 28s linear infinite; will-change: transform; }
-    .marquee span { color: var(--muted); opacity: .9; white-space: nowrap; }
-    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-    /* ===== Newsletter ===== */
-    .newsletter { display: grid; gap: 10px; grid-template-columns: 1fr auto; max-width: 580px; margin: 0 auto; }
-    .input { background: #0f100f; border: 1px solid var(--border); border-radius: 999px; padding: 12px 16px; color: var(--text); width: 100%; }
-
-    /* ===== Footer ===== */
-    .footer { border-top: 1px solid var(--border); background: #0a0b0a; }
-    .foot { max-width: 1200px; margin: 0 auto; padding: 40px 20px; display: grid; gap: 24px; grid-template-columns: repeat(4, 1fr); }
-    .foot h4 { margin: 0 0 10px; color: var(--brand); }
-    .foot a { color: var(--muted); }
-    .subfoot { text-align: center; padding: 18px; color: var(--muted); border-top: 1px solid var(--border); }
-
-    /* ===== Scroll reveal ===== */
-    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-
-    /* ===== Responsive ===== */
-    @media (max-width: 980px) {
-      .nav { grid-template-columns: auto auto 1fr; }
-      .nav-links { display: none; }
-      .burger { display: inline-block; justify-self: end; }
-      .showcase { grid-template-columns: 1fr; }
-      .features { grid-template-columns: repeat(2, 1fr); }
-      .foot { grid-template-columns: repeat(2, 1fr); }
-      .card { grid-column: span 6; }
-    }
-    @media (max-width: 640px) {
-      .features { grid-template-columns: 1fr; }
-      .foot { grid-template-columns: 1fr; }
-      .card { grid-column: span 12; }
-      .newsletter { grid-template-columns: 1fr; }
-    }
-
-    /* Respect reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      .marquee { animation: none; }
-      .reveal { transition: none; opacity: 1; transform: none; }
-    }
-  </style>
-</head>
-<body>
-  <!-- Header -->
-  <header class="header" aria-label="Main navigation">
-    <nav class="nav" role="navigation">
-      <a href="#home" class="logo" aria-label="Venmora home">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M3 12c4-7 14-7 18 0-4 7-14 7-18 0Z" fill="url(#g)"/>
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#76b900"/>
-              <stop offset="1" stop-color="#9ad63d"/>
-            </linearGradient>
-          </defs>
-        </svg>
-        VENMORA
-      </a>
-
-      <div class="nav-links" aria-label="Primary">
-        <a href="#products">Products</a>
-        <a href="#platform">Platform</a>
-        <a href="#solutions">Solutions</a>
-        <a href="#docs">Docs</a>
-        <a href="#about">About</a>
-      </div>
-
-      <div class="nav-cta">
-        <a class="btn" href="#docs" aria-label="Go to docs">Docs</a>
-        <a class="btn brand" href="#contact" aria-label="Contact sales">Contact</a>
-        <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span><span></span><span></span>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <button id="startProject" class="rounded-xl bg-accent text-night font-semibold px-5 py-3 hover:bg-accentDark focus:outline-none focus-visible:shadow-glow transition-colors">
+          Start Your Project
         </button>
+        <a href="#work" class="rounded-xl border border-white/15 bg-white/5 text-white/90 font-semibold px-5 py-3 hover:bg-white/10 focus:outline-none transition-colors">
+          See Our Work
+        </a>
       </div>
-    </nav>
 
-    <!-- Mobile Drawer -->
-    <div id="mobileMenu" hidden style="border-top:1px solid var(--border); background:#0b0c0b;">
-      <div style="max-width:1200px; margin:0 auto; padding:14px 20px; display:grid; gap:10px;">
-        <a href="#products">Products</a>
-        <a href="#platform">Platform</a>
-        <a href="#solutions">Solutions</a>
-        <a href="#docs">Docs</a>
-        <a href="#about">About</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero -->
-  <section id="home" class="hero" aria-label="Hero">
-    <!-- Replace src with your own local/hosted MP4; poster is the fallback image. -->
-    <video class="hero-bg" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=2000&auto=format&fit=crop">
-      <source src="https://cdn.coverr.co/videos/coverr-green-abstract-hero-0380/1080p.mp4" type="video/mp4" />
-    </video>
-    <div class="scrim" aria-hidden="true"></div>
-
-    <div class="hero-content">
-      <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h18M12 3v18" stroke="#9ad63d" stroke-width="2"/></svg> Next‑gen Performance</span>
-      <h1>Powering Gaming, AI & Edge — the Venmora way</h1>
-      <p>From GPUs to on‑device AI, our platform blends reliable engineering with bleeding‑edge performance. Built for creators, gamers, and developers who refuse to settle.</p>
-      <div class="cta-row">
-        <a class="btn brand" href="#products">Explore Products</a>
-        <a class="btn" href="#docs">Read the Docs</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Feature strip -->
-  <section class="section" aria-label="Highlights">
-    <div class="container features reveal">
-      <div class="feature"><strong>DLSS‑style Upscaling</strong><span>Sharper frames, lower power.</span></div>
-      <div class="feature"><strong>CUDA‑like SDK</strong><span>Ship parallel workloads fast.</span></div>
-      <div class="feature"><strong>Studio Drivers</strong><span>Stable releases for creators.</span></div>
-      <div class="feature"><strong>Enterprise Ready</strong><span>Long‑term support & tooling.</span></div>
-    </div>
-  </section>
-
-  <!-- Products grid -->
-  <section id="products" class="section" aria-label="Products">
-    <div class="container">
-      <h2 class="reveal" style="text-align:center; margin-bottom:18px; color: var(--brand);">Products</h2>
-      <p class="reveal" style="text-align:center; color: var(--muted); margin-bottom: 26px;">Pick your power level — from mobile rigs to data‑center class boards.</p>
-
-      <div class="grid">
-        <article class="card reveal" aria-label="GPU X">
-          <div class="card-media" role="img" aria-label="GPU render placeholder"></div>
-          <div class="card-body">
-            <span class="badge">New</span>
-            <h3>Venmora GPU X</h3>
-            <p>Flagship ray‑tracing GPU with tensor acceleration and advanced cooling.</p>
-            <div class="actions">
-              <a class="btn" href="#">Learn more</a>
-              <a class="btn brand" href="#">Buy</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card reveal" aria-label="Studio Laptop">
-          <div class="card-media" role="img" aria-label="Laptop render placeholder"></div>
-          <div class="card-body">
-            <span class="badge">Studio</span>
-            <h3>Creator Laptop Pro</h3>
-            <p>Thin, quiet, and calibrated for color‑critical workflows with Studio drivers.</p>
-            <div class="actions">
-              <a class="btn" href="#">Learn more</a>
-              <a class="btn brand" href="#">Buy</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card reveal" aria-label="Edge AI Module">
-          <div class="card-media" role="img" aria-label="Edge module placeholder"></div>
-          <div class="card-body">
-            <span class="badge">Edge</span>
-            <h3>Edge AI Module</h3>
-            <p>Deploy low‑latency vision models at the edge with onboard NPU acceleration.</p>
-            <div class="actions">
-              <a class="btn" href="#">Learn more</a>
-              <a class="btn brand" href="#">Buy</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Showcase row -->
-  <section id="platform" class="section" aria-label="Platform">
-    <div class="container showase reveal showcase">
-      <div class="panel">
-        <div class="panel-media" role="img" aria-label="SDK code background"></div>
-        <div class="panel-body">
-          <h3>Venmora Compute SDK</h3>
-          <p style="color:var(--muted)">A CUDA‑like programming model with tuned kernels, graph execution, and out‑of‑the‑box model zoo.</p>
-          <div class="actions">
-            <a class="btn" href="#docs">Docs</a>
-            <a class="btn brand" href="#">Download</a>
-          </div>
+      <div class="mt-8 flex items-center gap-6 text-white/60 text-sm">
+        <div class="flex items-center gap-2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 7L9 18l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          2–4 week delivery
         </div>
-      </div>
-      <div class="panel">
-        <div class="panel-media" role="img" aria-label="Control panel background"></div>
-        <div class="panel-body">
-          <h3>Control Center</h3>
-          <p style="color:var(--muted)">Manage drivers, profiles, and performance from a single dashboard with cloud sync.</p>
-          <div class="actions">
-            <a class="btn" href="#">See features</a>
-          </div>
+        <div class="flex items-center gap-2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 8v8m4-4H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Scale-ready builds
+        </div>
+        <div class="flex items-center gap-2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          100% responsive
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Solutions -->
-  <section id="solutions" class="section" aria-label="Solutions">
-    <div class="container">
-      <h2 class="reveal" style="text-align:center; margin-bottom:18px; color: var(--brand);">Solutions</h2>
-      <div class="features reveal">
-        <div class="feature"><strong>Gaming</strong><span>Max FPS without the heat.</span></div>
-        <div class="feature"><strong>Creator</strong><span>Render, edit, color — faster.</span></div>
-        <div class="feature"><strong>AI/ML</strong><span>Train + infer on one stack.</span></div>
-        <div class="feature"><strong>Edge/Robotics</strong><span>Deterministic real‑time control.</span></div>
+    <!-- Hero visual -->
+    <div class="relative">
+      <div class="gradient-border">
+        <div class="relative rounded-2xl bg-twilight/80 backdrop-blur-sm p-6">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="h-3 w-3 rounded-full bg-red-400/80"></span>
+              <span class="h-3 w-3 rounded-full bg-yellow-300/80"></span>
+              <span class="h-3 w-3 rounded-full bg-green-400/80"></span>
+            </div>
+            <span class="text-white/60 text-sm">preview.html</span>
+          </div>
+          <div class="mt-4 rounded-xl overflow-hidden border border-white/10">
+            <!-- Simulated site preview -->
+            <div class="p-6 bg-gradient-to-br from-[#0f172a] to-[#0b1220]">
+              <div class="h-6 w-40 rounded bg-white/10 mb-4"></div>
+              <div class="h-8 w-3/4 rounded bg-white/10 mb-3"></div>
+              <div class="h-8 w-2/3 rounded bg-white/10 mb-6"></div>
+              <div class="grid grid-cols-3 gap-4">
+                <div class="h-28 rounded bg-white/10"></div>
+                <div class="h-28 rounded bg-white/10"></div>
+                <div class="h-28 rounded bg-white/10"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center justify-between text-white/60 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-accent"></span>
+              Live preview
+            </div>
+            <span>Performance A+</span>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Partners marquee -->
-  <div class="marquee-wrap" aria-label="Partners">
-    <div class="marquee" aria-hidden="true">
-      <span>Partner • Studio • Cloud • GameDev • Research • OEM • Partner • Studio • Cloud • GameDev • Research • OEM •</span>
     </div>
   </div>
+</div>
+  <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Card -->
+    <div class="lift transition-transform gradient-border">
+      <div class="relative rounded-2xl bg-white/5 p-6 h-full">
+        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="text-xl font-bold">Custom Websites</h3>
+        <p class="mt-2 text-white/70">Tailored sites built for speed, accessibility, and conversion.</p>
+        <ul class="mt-4 space-y-2 text-white/70 text-sm">
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Marketing pages</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Blogs & resources</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Portfolios</li>
+        </ul>
+      </div>
+    </div>
 
-  <!-- Docs teaser -->
-  <section id="docs" class="section" aria-label="Docs">
-    <div class="container reveal">
-      <div class="panel">
-        <div class="panel-body">
-          <h3>Documentation</h3>
-          <p style="color:var(--muted)">Get started in minutes with our quickstart, API reference, and sample projects. Includes code recipes for CUDA‑style kernels, graph execution, and model deployment.</p>
-          <div class="actions">
-            <a class="btn brand" href="#">Open Quickstart</a>
+    <div class="lift transition-transform gradient-border">
+      <div class="relative rounded-2xl bg-white/5 p-6 h-full">
+        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.6L12 16l-4.9 2.3.9-5.6-4-3.9 5.5-.8L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="text-xl font-bold">Brand & UI Design</h3>
+        <p class="mt-2 text-white/70">Striking visuals and clear design systems that scale.</p>
+        <ul class="mt-4 space-y-2 text-white/70 text-sm">
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Logos & palettes</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Component libraries</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Design audits</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lift transition-transform gradient-border">
+      <div class="relative rounded-2xl bg-white/5 p-6 h-full">
+        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="text-xl font-bold">CMS & Blog</h3>
+        <p class="mt-2 text-white/70">Easy editing with structured content and SEO baked in.</p>
+        <ul class="mt-4 space-y-2 text-white/70 text-sm">
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Guided templates</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>SEO fields</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Authoring workflow</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lift transition-transform gradient-border">
+      <div class="relative rounded-2xl bg-white/5 p-6 h-full">
+        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="text-xl font-bold">Landing Pages</h3>
+        <p class="mt-2 text-white/70">High-converting pages with analytics and A/B testing.</p>
+        <ul class="mt-4 space-y-2 text-white/70 text-sm">
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Lead capture</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Heatmaps</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Optimization</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lift transition-transform gradient-border">
+      <div class="relative rounded-2xl bg-white/5 p-6 h-full">
+        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 20l9-16H3l9 16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="text-xl font-bold">Performance & SEO</h3>
+        <p class="mt-2 text-white/70">Lightning-fast experiences that rank and retain.</p>
+        <ul class="mt-4 space-y-2 text-white/70 text-sm">
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Core Web Vitals</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>On-page SEO</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Site audits</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lift transition-transform gradient-border">
+      <div class="relative rounded-2xl bg-white/5 p-6 h-full">
+        <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 5h14v14H5z" stroke="currentColor" stroke-width="2"/><path d="M9 9h6v6H9z" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3 class="text-xl font-bold">Ongoing Support</h3>
+        <p class="mt-2 text-white/70">Fresh updates, new pages, and priority help.</p>
+        <ul class="mt-4 space-y-2 text-white/70 text-sm">
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Monthly retainer</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Feature sprints</li>
+          <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Training</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+  <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Project card -->
+    <article class="group relative overflow-hidden rounded-2xl bg-white/5 border border-white/10">
+      <div class="aspect-[16/10] bg-gradient-to-br from-sky/20 to-accent/20"></div>
+      <div class="p-5">
+        <h3 class="font-bold group-hover:text-accent transition-colors">SaaS Landing</h3>
+        <p class="text-white/70 text-sm mt-1">Product site with pricing and blog.</p>
+        <div class="mt-4 flex items-center gap-3 text-white/60 text-xs">
+          <span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 bg-accent rounded-full"></span>Next-gen UI</span>
+          <span>SEO Boost</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="group relative overflow-hidden rounded-2xl bg-white/5 border border-white/10">
+      <div class="aspect-[16/10] bg-gradient-to-br from-accent/20 to-sky/20"></div>
+      <div class="p-5">
+        <h3 class="font-bold group-hover:text-accent transition-colors">Creative Portfolio</h3>
+        <p class="text-white/70 text-sm mt-1">Bold visuals and case studies.</p>
+        <div class="mt-4 flex items-center gap-3 text-white/60 text-xs">
+          <span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 bg-accent rounded-full"></span>Motion</span>
+          <span>Accessible</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="group relative overflow-hidden rounded-2xl bg-white/5 border border-white/10">
+      <div class="aspect-[16/10] bg-gradient-to-br from-sky/20 to-accent/20"></div>
+      <div class="p-5">
+        <h3 class="font-bold group-hover:text-accent transition-colors">Content Hub</h3>
+        <p class="text-white/70 text-sm mt-1">CMS-driven guides and resources.</p>
+        <div class="mt-4 flex items-center gap-3 text-white/60 text-xs">
+          <span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 bg-accent rounded-full"></span>Scalable</span>
+          <span>Fast</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+  <div class="mt-10 grid md:grid-cols-4 gap-6">
+    <div class="rounded-2xl bg-white/5 p-6 border border-white/10">
+      <div class="text-accent font-bold">01</div>
+      <h3 class="mt-2 font-semibold">Discover</h3>
+      <p class="mt-2 text-white/70 text-sm">Goals, audience, and success criteria.</p>
+    </div>
+    <div class="rounded-2xl bg-white/5 p-6 border border-white/10">
+      <div class="text-accent font-bold">02</div>
+      <h3 class="mt-2 font-semibold">Design</h3>
+      <p class="mt-2 text-white/70 text-sm">Visual direction and page layouts.</p>
+    </div>
+    <div class="rounded-2xl bg-white/5 p-6 border border-white/10">
+      <div class="text-accent font-bold">03</div>
+      <h3 class="mt-2 font-semibold">Build</h3>
+      <p class="mt-2 text-white/70 text-sm">Responsive and accessible front-end.</p>
+    </div>
+    <div class="rounded-2xl bg-white/5 p-6 border border-white/10">
+      <div class="text-accent font-bold">04</div>
+      <h3 class="mt-2 font-semibold">Launch</h3>
+      <p class="mt-2 text-white/70 text-sm">Deploy, test, and handover training.</p>
+    </div>
+  </div>
+</div>
+      <div class="mt-6 rounded-2xl bg-white/5 p-6 border border-white/10">
+        <div class="space-y-5">
+          <div>
+            <label class="block text-white/80 font-medium">Pages</label>
+            <input id="pages" type="range" min="1" max="12" value="4" class="w-full accent-emerald-400">
+            <div class="text-white/60 text-sm mt-1"><span id="pagesLabel">4</span> pages</div>
+          </div>
+
+          <div>
+            <label class="block text-white/80 font-medium">Complexity</label>
+            <div class="mt-2 grid grid-cols-3 gap-2">
+              <button data-complexity="standard" class="compBtn rounded-lg bg-white/10 hover:bg-white/15 px-3 py-2 font-semibold">Standard</button>
+              <button data-complexity="advanced" class="compBtn rounded-lg bg-white/5 hover:bg-white/10 px-3 py-2 font-semibold">Advanced</button>
+              <button data-complexity="premium" class="compBtn rounded-lg bg-white/5 hover:bg-white/10 px-3 py-2 font-semibold">Premium</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="text-white/80 font-medium">CMS Needed</label>
+            <label class="inline-flex items-center cursor-pointer">
+              <input id="cms" type="checkbox" class="peer sr-only">
+              <span class="w-12 h-7 bg-white/10 rounded-full relative after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-all peer-checked:bg-accent peer-checked:after:left-6"></span>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="text-white/80 font-medium">Ongoing Support</label>
+            <label class="inline-flex items-center cursor-pointer">
+              <input id="support" type="checkbox" class="peer sr-only">
+              <span class="w-12 h-7 bg-white/10 rounded-full relative after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-all peer-checked:bg-accent peer-checked:after:left-6"></span>
+            </label>
           </div>
         </div>
+
+        <div class="mt-6 p-5 rounded-xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+          <div class="text-white/60 text-sm">Estimated Project</div>
+          <div id="price" class="mt-1 text-3xl font-extrabold">$4,600</div>
+          <div id="timeline" class="text-white/60 text-sm mt-1">Estimated timeline: 3–5 weeks</div>
+        </div>
+
+        <button id="saveEstimate" class="mt-4 w-full rounded-xl bg-accent text-night font-semibold px-4 py-3 hover:bg-accentDark transition-colors">
+          Save this estimate
+        </button>
+        <p id="saveNote" class="text-white/60 text-sm mt-2 hidden">Saved below. You can copy it anytime.</p>
       </div>
     </div>
-  </section>
 
-  <!-- Newsletter / Contact -->
-  <section id="about" class="section" aria-label="About">
-    <div class="container reveal">
-      <h2 style="text-align:center; color: var(--brand);">About Venmora</h2>
-      <p style="text-align:center; color: var(--muted); max-width: 900px; margin: 10px auto 30px;">We blend tradition with innovation: disciplined engineering, open documentation, and community tooling — paired with relentless performance tuning. If it runs hot and fast, it’s probably Venmora.</p>
-
-      <form class="newsletter" id="newsletterForm" aria-label="Newsletter signup">
-        <input class="input" type="email" name="email" aria-label="Email" placeholder="Your email (for product updates)" required />
-        <button class="btn brand" type="submit">Subscribe</button>
-      </form>
-      <p id="newsletterMsg" role="status" style="text-align:center; color: var(--muted); margin-top: 10px;"></p>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer" aria-label="Footer">
-    <div class="foot">
-      <div>
-        <div class="logo" style="margin-bottom:10px;">VENMORA</div>
-        <p style="color:var(--muted); max-width: 28ch;">Built for creators, gamers, and engineers. © <span id="year"></span> Venmora.</p>
+    <div class="rounded-2xl bg-white/5 p-6 border border-white/10">
+      <h3 class="text-xl font-bold">Your saved estimates</h3>
+      <p class="text-white/60 text-sm mt-1">These are stored in your browser only.</p>
+      <div id="savedList" class="mt-4 space-y-3">
+        <!-- Saved estimates appear here -->
       </div>
-      <div>
-        <h4>Products</h4>
-        <div style="display:grid; gap:6px;">
-          <a href="#products">GPU X</a>
-          <a href="#products">Creator Laptop</a>
-          <a href="#products">Edge AI Module</a>
-        </div>
-      </div>
-      <div>
-        <h4>Developers</h4>
-        <div style="display:grid; gap:6px;">
-          <a href="#docs">Docs</a>
-          <a href="#docs">SDK</a>
-          <a href="#docs">Samples</a>
-        </div>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <div style="display:grid; gap:6px;">
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-          <a href="#">Careers</a>
-        </div>
+      <div class="mt-4 flex gap-3">
+        <button id="copyAll" class="rounded-lg border border-white/15 bg-white/5 px-3 py-2 font-semibold hover:bg-white/10">Copy all</button>
+        <button id="clearAll" class="rounded-lg border border-white/15 bg-white/5 px-3 py-2 font-semibold hover:bg-white/10">Clear</button>
       </div>
     </div>
-    <div class="subfoot">Made with ⚙ and ☕ by the Venmora team.</div>
-  </footer>
+  </div>
+</div>
+    <div class="mt-4 grid sm:grid-cols-2 gap-4">
+      <div>
+        <label class="text-white/80 text-sm">Name</label>
+        <input type="text" placeholder="Your name" class="mt-1 w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white placeholder-white/40 focus:outline-none">
+      </div>
+      <div>
+        <label class="text-white/80 text-sm">Email</label>
+        <input type="email" placeholder="you@example.com" class="mt-1 w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white placeholder-white/40 focus:outline-none">
+      </div>
+      <div class="sm:col-span-2">
+        <label class="text-white/80 text-sm">Project</label>
+        <input type="text" placeholder="Briefly describe your project" class="mt-1 w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white placeholder-white/40 focus:outline-none">
+      </div>
+    </div>
 
-  <!-- Back to top -->
-  <button id="toTop" class="btn" aria-label="Back to top" title="Back to top" style="position: fixed; right: 18px; bottom: 18px; display:none;">↑ Top</button>
-
-  <script>
-    // Mobile drawer toggle
-    const burger = document.querySelector('.burger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    burger?.addEventListener('click', () => {
-      const expanded = burger.getAttribute('aria-expanded') === 'true';
-      burger.setAttribute('aria-expanded', String(!expanded));
-      if (mobileMenu) mobileMenu.hidden = expanded;
-    });
-
-    // IntersectionObserver for reveal animations
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          observer.unobserve(entry.target);
-        }
-      }
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Newsletter fake submit (front-end validation only)
-    const form = document.getElementById('newsletterForm');
-    const msg = document.getElementById('newsletterMsg');
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = new FormData(form).get('email');
-      if (!String(email).includes('@')) {
-        msg.textContent = 'Please enter a valid email address.';
-        msg.style.color = '#ffb3b3';
-        return;
-      }
-      msg.textContent = 'Thanks! You\'re on the list. (Hook this form to your backend later.)';
-      msg.style.color = 'var(--muted)';
-      form.reset();
-    });
-
-    // Back to top button
-    const toTop = document.getElementById('toTop');
-    window.addEventListener('scroll', () => {
-      toTop.style.display = window.scrollY > 600 ? 'block' : 'none';
-    });
-    toTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-    // Year
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+    <div class="mt-5 flex items-center justify-between">
+      <div class="text-white/60 text-sm">We’ll get back within 24–48 hours.</div>
+      <button id="sendQuote" class="rounded-lg bg-accent text-night font-semibold px-4 py-2 hover:bg-accentDark transition-colors">Send</button>
+    </div>
+    <p id="quoteNote" class="text-white/70 text-sm mt-3 hidden">This is a demo only. No message was sent.</p>
+  </div>
+</div>
